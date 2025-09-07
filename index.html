@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To‘g‘ri Tanla!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-yellow-50 flex flex-col items-center justify-center h-screen font-sans">
+  <h1 class="text-3xl font-bold mb-4">🧠 To‘g‘ri Tanla!</h1>
+  <p id="question" class="text-lg text-gray-700 mb-6"></p>
+
+  <div id="options" class="flex gap-4 mb-4"></div>
+  <p id="feedback" class="text-xl font-semibold text-gray-800"></p>
+
+  <script>
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const feedbackEl = document.getElementById('feedback');
+
+    const questions = [
+      {
+        question: "Quyidagi ranglardan qaysi biri issiq rang?",
+        options: ["Ko‘k", "Qizil", "Yashil"],
+        correct: "Qizil"
+      },
+      {
+        question: "Quyidagi hayvonlardan qaysi biri uchadi?",
+        options: ["Ot", "Quyon", "Qarg‘a"],
+        correct: "Qarg‘a"
+      },
+      {
+        question: "HTMLda sahifa sarlavhasi qaysi tegda yoziladi?",
+        options: ["<body>", "<title>", "<div>"],
+        correct: "<title>"
+      },
+      {
+        question: "Quyidagilardan qaysi biri JavaScriptda o‘zgaruvchi e’lon qilish usuli?",
+        options: ["var", "echo", "define"],
+        correct: "var"
+      },
+      {
+        question: "Qaysi blok Minecraftda yorug‘lik tarqatadi?",
+        options: ["Cobblestone", "Torch", "Dirt"],
+        correct: "Torch"
+      },
+      {
+        question: "CSSda fon rangini o‘zgartirish uchun qaysi xususiyat ishlatiladi?",
+        options: ["color", "background-color", "font-style"],
+        correct: "background-color"
+      },
+      {
+        question: "Quyidagilardan qaysi biri o‘simlik?",
+        options: ["Gilos", "Toshbaqa", "Bulut"],
+        correct: "Gilos"
+      },
+      {
+        question: "Qaysi biri Tailwind CSS klassi?",
+        options: ["text-red-500", "fontColor", "bgColor"],
+        correct: "text-red-500"
+      }
+    ];
+
+    let usedQuestions = [];
+
+    function loadQuestion() {
+      if (usedQuestions.length === questions.length) {
+        questionEl.textContent = "🎉 Barcha savollar tugadi!";
+        optionsEl.innerHTML = "";
+        return;
+      }
+
+      let index;
+      do {
+        index = Math.floor(Math.random() * questions.length);
+      } while (usedQuestions.includes(index));
+
+      usedQuestions.push(index);
+      const q = questions[index];
+
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+
+      q.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.className = "bg-blue-400 text-white px-4 py-2 rounded hover:bg-blue-500";
+        btn.addEventListener('click', () => {
+          if (option === q.correct) {
+            feedbackEl.textContent = "✅ Zo‘r!";
+            feedbackEl.className = "text-green-600 font-bold";
+          } else {
+            feedbackEl.textContent = "❌ Xato. Yana urinib ko‘ring.";
+            feedbackEl.className = "text-red-600 font-bold";
+          }
+          setTimeout(() => {
+            feedbackEl.textContent = "";
+            loadQuestion();
+          }, 1500);
+        });
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+
+
+
